@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculatrice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .calculator { background: white; padding: 2rem; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.5); width: 100%; max-width: 340px; }
+    .display { background: #0f172a; color: white; padding: 1.5rem; border-radius: 16px; text-align: right; font-size: 2.5rem; margin-bottom: 1.5rem; min-height: 80px; display: flex; align-items: flex-end; justify-content: flex-end; word-wrap: break-word; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .btn { padding: 1.2rem; border: none; border-radius: 16px; font-size: 1.25rem; font-weight: 600; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .btn:hover { filter: brightness(1.1); }
+    .btn:active { transform: scale(0.95); }
+    .btn-number { background: #f8fafc; color: #0f172a; }
+    .btn-operator { background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; }
+    .btn-equal { background: linear-gradient(135deg, #10b981, #34d399); color: white; grid-column: span 2; }
+    .btn-clear { background: linear-gradient(135deg, #ef4444, #f87171); color: white; grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="btn btn-clear" onclick="clearAll()">C</button>
+      <button class="btn btn-clear" onclick="deleteOne()">⌫</button>
+      <button class="btn btn-operator" onclick="append('/')">÷</button>
+      <button class="btn btn-operator" onclick="append('*')">×</button>
+      <button class="btn btn-number" onclick="append('7')">7</button>
+      <button class="btn btn-number" onclick="append('8')">8</button>
+      <button class="btn btn-number" onclick="append('9')">9</button>
+      <button class="btn btn-operator" onclick="append('-')">−</button>
+      <button class="btn btn-number" onclick="append('4')">4</button>
+      <button class="btn btn-number" onclick="append('5')">5</button>
+      <button class="btn btn-number" onclick="append('6')">6</button>
+      <button class="btn btn-operator" onclick="append('+')">+</button>
+      <button class="btn btn-number" onclick="append('1')">1</button>
+      <button class="btn btn-number" onclick="append('2')">2</button>
+      <button class="btn btn-number" onclick="append('3')">3</button>
+      <button class="btn btn-number" onclick="append('0')">0</button>
+      <button class="btn btn-number" onclick="append('.')">.</button>
+      <button class="btn btn-equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function append(value) {
+      if (display.textContent === '0' && value !== '.') {
+        display.textContent = value;
+      } else {
+        display.textContent += value;
+      }
+    }
+
+    function clearAll() {
+      display.textContent = '0';
+    }
+
+    function deleteOne() {
+      display.textContent = display.textContent.slice(0, -1) || '0';
+    }
+
+    function calculate() {
+      try {
+        let expression = display.textContent.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+        let result = eval(expression);
+        if (!Number.isFinite(result)) throw new Error();
+        result = Math.round(result * 100000000) / 100000000;
+        display.textContent = result.toString();
+      } catch (e) {
+        display.textContent = 'Erreur';
+        setTimeout(clearAll, 1500);
+      }
+    }
+  </script>
+</body>
+</html>
